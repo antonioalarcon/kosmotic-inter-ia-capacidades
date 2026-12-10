@@ -116,7 +116,8 @@ def main():
     args = parser.parse_args()
     root = args.root.resolve()
     try:
-        if args.preview and any((p/".git").exists() for p in (root, *root.parents)):
+        if args.preview and any((p/".git").is_file() or (p/".git"/"HEAD").is_file()
+                                for p in (root, *root.parents)):
             raise ValueError("No hagas una vista previa dentro de un repositorio.")
         rows = load_entries(json.loads(args.input.read_text(encoding="utf-8")), args.preview)
         render(root, rows, args.preview)
