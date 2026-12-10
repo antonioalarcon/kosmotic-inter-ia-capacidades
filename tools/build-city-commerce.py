@@ -79,7 +79,10 @@ def section(rows, preview):
     cards = []
     for row in rows:
         where = ", ".join(esc(row[k]) for k in ("zona", "municipio") if row.get(k))
-        link = (f'<p><a href="{esc(row["url"])}">{esc(row["etiqueta_enlace"])}</a></p>'
+        url = urlsplit(row.get("url", ""))
+        municipal = (url.hostname == "todoenrivas.rivasciudad.es" and url.path.startswith("/es/shops/"))
+        logo = "<img src=\"../assets/todo-en-rivas.svg\" width=\"110\" height=\"20\" alt=\"\" style=\"display:block;background:#fff;border-radius:4px;padding:4px;box-sizing:content-box;margin-bottom:4px\">" if municipal else ""
+        link = (f'<p><a href="{esc(row["url"])}">{logo}{esc(row["etiqueta_enlace"])}</a></p>'
                 if row.get("url") else '<p>Enlace público pendiente de verificar.</p>')
         label = ("<p>Colaboración de marketing con KosmoTIC.</p>"
                  if row["colaboracion_declarable"] else "")
