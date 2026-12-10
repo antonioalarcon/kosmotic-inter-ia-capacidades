@@ -12,10 +12,10 @@ import re
 import sys
 import unicodedata
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 FIELDS = {"id", "nombre", "categoria", "descripcion", "municipio", "zona", "url",
-          "etiqueta_enlace", "verificado_el", "aprobado", "colaboracion_declarable"}
+          "etiqueta_enlace", "verificado_el", "aprobado", "colaboracion_declarable", "maps_url"}
 REQUIRED = {"id", "nombre", "categoria", "descripcion", "municipio", "aprobado",
             "colaboracion_declarable"}
 STATUS_OFF = "Conocer Comercio Local · Directorio no disponible"
@@ -30,6 +30,16 @@ def valid_link(url):
     except ValueError:
         return False
 
+def valid_maps_link(url):
+    if not valid_link(url):
+        return False
+    p = urlsplit(url)
+    q = parse_qs(p.query)
+    return (p.netloc == "www.google.com" and p.path == "/maps/dir/" and not p.fragment
+            and set(q) == {"api", "destination", "destination_place_id"} and q["api"] == ["1"]
+            and len(q["destination"]) == 1 and len(q["destination_place_id"]) == 1
+            and bool(re.fullmatch(r"[A-Za-z0-9_-]+", q["destination_place_id"][0])))
+
 def load_entries(data, preview):
     if not isinstance(data, list) or len(data) > 6:
         raise ValueError("El lote debe contener de cero a seis fichas.")
@@ -41,7 +51,7 @@ def load_entries(data, preview):
             if k in {"aprobado", "colaboracion_declarable"}:
                 if type(v) is not bool:
                     raise ValueError(f"{k}: se espera true o false.")
-            elif not isinstance(v, str) or not v.strip() or len(v) > (1000 if k == "url" else 360):
+            elif not isinstance(v, str) or not v.strip() or len(v) > (1000 if k in {"url", "maps_url"} else 360):
                 raise ValueError(f"{k}: se espera un texto breve no vacío.")
         slug = row["id"]
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) or len(slug)>60 or slug in ids:
@@ -52,6 +62,8 @@ def load_entries(data, preview):
         url, label = row.get("url"), row.get("etiqueta_enlace")
         if bool(url) != bool(label) or (url and not valid_link(url)):
             raise ValueError(f"{slug}: se requieren enlace HTTPS y texto descriptivo.")
+        if row.get("maps_url") and not valid_maps_link(row["maps_url"]):
+            raise ValueError(f"{slug}: se requieren indicaciones de Google Maps con un ID de destino.")
         if row.get("verificado_el"):
             day = datetime.date.fromisoformat(row["verificado_el"])
             if day.isoformat() != row["verificado_el"] or day > datetime.date.today():
@@ -71,10 +83,13 @@ def section(rows, preview):
                 if row.get("url") else '<p>Enlace público pendiente de verificar.</p>')
         label = ("<p>Colaboración de marketing con KosmoTIC.</p>"
                  if row["colaboracion_declarable"] else "")
+        visit = (f'<p><a class="cta secondary" href="{esc(row["maps_url"])}">Visita este local'
+                 '<span class="visit-context"> · Google Maps</span></a></p>'
+                 if row.get("maps_url") else "")
         pending = "<p>Ficha en revisión.</p>" if preview and not row["aprobado"] else ""
         cards.append(f'<li><article id="e07-{row["id"]}"><h4>{esc(row["nombre"])}</h4>'
                      f'<p>{esc(row["categoria"])} · {where}</p>'
-                     f'<p>{esc(row["descripcion"])}</p>{link}{label}{pending}</article></li>')
+                     f'<p>{esc(row["descripcion"])}</p>{visit}{link}{label}{pending}</article></li>')
     notice = "<p><strong>Vista previa interna: no publicar.</strong></p>" if preview else ""
     relation = ("<p>Cuando se indica, KosmoTIC colabora en marketing con el establecimiento.</p>"
                 if any(r["colaboracion_declarable"] for r in rows) else "")
