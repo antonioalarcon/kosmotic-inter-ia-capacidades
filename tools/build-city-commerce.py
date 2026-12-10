@@ -35,6 +35,9 @@ def valid_maps_link(url):
         return False
     p = urlsplit(url)
     q = parse_qs(p.query)
+    if p.netloc == "www.google.com" and p.path == "/maps" and not p.fragment:
+        return (set(q) == {"q", "ftid"} and len(q["q"]) == 1 and len(q["ftid"]) == 1
+                and bool(re.fullmatch(r"0x[0-9a-fA-F]+:0x[0-9a-fA-F]+", q["ftid"][0])))
     return (p.netloc == "www.google.com" and p.path == "/maps/dir/" and not p.fragment
             and set(q) == {"api", "destination", "destination_place_id"} and q["api"] == ["1"]
             and len(q["destination"]) == 1 and len(q["destination_place_id"]) == 1
@@ -63,7 +66,7 @@ def load_entries(data, preview):
         if bool(url) != bool(label) or (url and not valid_link(url)):
             raise ValueError(f"{slug}: se requieren enlace HTTPS y texto descriptivo.")
         if row.get("maps_url") and not valid_maps_link(row["maps_url"]):
-            raise ValueError(f"{slug}: se requieren indicaciones de Google Maps con un ID de destino.")
+            raise ValueError(f"{slug}: se requiere un enlace de Google Maps a un establecimiento identificado.")
         if row.get("verificado_el"):
             day = datetime.date.fromisoformat(row["verificado_el"])
             if day.isoformat() != row["verificado_el"] or day > datetime.date.today():
