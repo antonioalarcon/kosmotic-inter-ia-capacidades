@@ -9,18 +9,18 @@ const legacyAnchors={'kosmotic':'kosmotic','biblioteca-city':'biblioteca-city','
 const legacyDest=legacyAnchors[location.hash.slice(1)];
 if(legacyDest){location.replace('./portal/#'+legacyDest)}
 const spaces=[
-{id:'biblioteca',status:'En obras · primeras referencias disponibles',content:'biblioteca-city',x:50.7,y:20.0,w:17.0,h:26.0,name:'Biblioteca KosmoTIC',description:'Espacio previsto para organizar y descubrir recursos, documentos y conocimiento.'},
-{id:'negocios',status:'En obras',content:'negocios-city',x:31.2,y:23.0,w:17.0,h:16.0,name:'Centro de Negocios y Red',description:'Espacio previsto para conectar iniciativas, organizaciones y oportunidades de colaboración.'},
-{id:'confianza',status:'En obras',content:'confianza-city',x:22.6,y:40.0,w:14.0,h:18.0,name:'Círculo de Confianza',description:'Espacio previsto para relaciones basadas en confianza, transparencia y colaboración.'},
-{id:'comunidad',status:'En obras',content:'comunidad-city',x:50.5,y:47.0,w:20.0,h:19.0,name:'Comunidad KosmoTIC',description:'Punto de encuentro central de las personas que forman la ciudad.'},
-{id:'inter-ia',status:'Presentación piloto disponible',content:'inter-ia',x:71.0,y:23.9,w:18.0,h:18.8,name:'Inter-IA · Laboratorio Cognitivo',description:'Espacio de presentación del laboratorio cognitivo Inter-IA, bajo supervisión humana.'},
-{id:'formacion',status:'En obras · práctica L10 disponible',content:'academia-city',x:90.0,y:31.0,w:10.7,h:22.0,name:'Formación y Talento',description:'Espacio previsto para aprendizaje, habilidades y desarrollo del talento.'},
-{id:'comercio',status:'En preparación',content:'comercio-city',x:77.3,y:42.1,w:13.7,h:16.8,name:'Comercio Local',description:'Espacio previsto para dar visibilidad al comercio y a la actividad local.'},
-{id:'innovacion',status:'En obras',content:'proyectos-city',x:88.5,y:61.5,w:17.0,h:22.0,name:'Innovación y Proyectos',description:'Espacio previsto para iniciativas y proyectos en evolución.'},
-{id:'cultura',status:'Piloto',content:'cultura-city',x:19.5,y:61.5,w:16.0,h:22.0,name:'Cultura y Patrimonio',description:'Radar Cultural 360°: consulta de fuentes culturales oficiales de Rivas, Socuéllamos y Madrid capital.'},
-{id:'sostenibilidad',status:'En preparación',content:'sostenibilidad-city',x:36.0,y:66.0,w:16.0,h:18.0,name:'Sostenibilidad y Entorno',description:'Espacio previsto para iniciativas relacionadas con el entorno y la sostenibilidad.'},
-{id:'datos',status:'En preparación',content:'datos-city',x:69.0,y:64.0,w:16.0,h:21.0,name:'Datos y Resultados',description:'Espacio previsto para información y resultados verificables.'},
-{id:'observatorio',status:'En preparación',content:'observatorio-city',x:9.8,y:37.5,w:10.5,h:15.0,name:'Observatorio Civilizatorio',description:'Espacio previsto para observación y seguimiento de cuestiones tecnológicas relevantes.'}
+{id:'biblioteca',status:'Consultar seis recursos abiertos',content:'biblioteca-city',x:50.7,y:20.0,w:17.0,h:26.0,name:'Biblioteca KosmoTIC',description:'La Génesis, L10, el inventario de IA y tres guías ciudadanas.'},
+{id:'negocios',status:'Conocer la propuesta de colaboración',content:'negocios-city',x:31.2,y:23.0,w:17.0,h:16.0,name:'Centro de Negocios y Red',description:'Propuesta de colaboración profesional. La red, las altas, las cuotas y los servicios no están habilitados.'},
+{id:'confianza',status:'Consultar guías de confianza y seguridad',content:'confianza-city',x:22.6,y:40.0,w:14.0,h:18.0,name:'Círculo de Confianza',description:'Guías de gastos, respaldo y prevención de fraudes. No es un aval ni un directorio.'},
+{id:'comunidad',status:'Conocer la comunidad',content:'comunidad-city',x:50.5,y:47.0,w:20.0,h:19.0,name:'Comunidad KosmoTIC',description:'Conoce cómo se prevé participar. Todavía no hay formularios ni cuentas de acceso.'},
+{id:'inter-ia',status:'Consultar 24 referencias de IA',content:'inter-ia',x:71.0,y:23.9,w:18.0,h:18.8,name:'Inter-IA · Laboratorio Cognitivo',description:'El inventario es documental. No acredita que las herramientas estén conectadas, probadas u homologadas.'},
+{id:'formacion',status:'Hacer la práctica L10',content:'academia-city',x:90.0,y:31.0,w:10.7,h:22.0,name:'Formación y Talento',description:'Práctica introductoria abierta. No hay matrícula, cursos completos ni acreditación.'},
+{id:'comercio',status:'Conocer Comercio Local · Directorio no disponible',content:'comercio-city',x:77.3,y:42.1,w:13.7,h:16.8,name:'Comercio Local',description:'Presentación del espacio. El directorio público todavía no está disponible.'},
+{id:'innovacion',status:'Conocer el espacio de proyectos',content:'proyectos-city',x:88.5,y:61.5,w:17.0,h:22.0,name:'Innovación y Proyectos',description:'Presentación del espacio. Todavía no hay catálogo público de proyectos.'},
+{id:'cultura',status:'Consultar el Radar Cultural 360° · Piloto',content:'cultura-city',x:19.5,y:61.5,w:16.0,h:22.0,name:'Cultura y Patrimonio',description:'Fuentes culturales oficiales de Rivas, Socuéllamos y Madrid capital. Piloto de enlaces, sin catálogo sincronizado.'},
+{id:'sostenibilidad',status:'Conocer el enfoque de sostenibilidad',content:'sostenibilidad-city',x:36.0,y:66.0,w:16.0,h:18.0,name:'Sostenibilidad y Entorno',description:'Presentación del enfoque. Todavía no hay herramientas ni servicios disponibles en esta sección.'},
+{id:'datos',status:'Conocer qué datos y resultados se prevén',content:'datos-city',x:69.0,y:64.0,w:16.0,h:21.0,name:'Datos y Resultados',description:'Presentación del espacio. Todavía no hay indicadores ni un cuadro de mando públicos en esta sección.'},
+{id:'observatorio',status:'Conocer el Observatorio Civilizatorio',content:'observatorio-city',x:9.8,y:37.5,w:10.5,h:15.0,name:'Observatorio Civilizatorio',description:'Presentación del Observatorio Civilizatorio. Todavía no hay panel público ni alta a alertas desde esta sección.'}
 ];
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const detail=document.getElementById('detalle'),title=document.getElementById('detail-title'),description=document.getElementById('detail-description');
@@ -31,7 +31,7 @@ if(trigger)lastTrigger=trigger;
 title.textContent=s.name;description.textContent=s.description;
 const st=document.getElementById('detail-status');if(st){st.innerHTML='<span aria-hidden="true">●</span> '+(s.status||'En preparación · Información pendiente de validar')}
 const cl=document.getElementById('content-link');
-if(s.content){cl.href='./portal/#'+s.content;cl.hidden=false;cl.textContent='Ver contenido publicado en el portal'}else{cl.hidden=true}
+if(s.content){cl.href='./portal/#'+s.content;cl.hidden=false;cl.textContent=s.status||'Abrir en el portal'}else{cl.hidden=true}
 detail.hidden=false;
 try{history.replaceState(null,'','#'+s.id)}catch(e){}
 detail.scrollIntoView({block:'start',behavior:'instant'});
