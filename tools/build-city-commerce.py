@@ -83,8 +83,8 @@ def section(rows, preview):
                 if row.get("url") else '<p>Enlace público pendiente de verificar.</p>')
         label = ("<p>Colaboración de marketing con KosmoTIC.</p>"
                  if row["colaboracion_declarable"] else "")
-        visit = (f'<p><a class="cta secondary" href="{esc(row["maps_url"])}">Visita este local'
-                 '<span class="visit-context"> · Google Maps</span></a></p>'
+        visit = (f'<p><a class="cta secondary" href="{esc(row["maps_url"])}" '
+                 'aria-label="Visita este local en Google Maps">Visita este local</a></p>'
                  if row.get("maps_url") else "")
         pending = "<p>Ficha en revisión.</p>" if preview and not row["aprobado"] else ""
         cards.append(f'<li><article id="e07-{row["id"]}"><h4>{esc(row["nombre"])}</h4>'
