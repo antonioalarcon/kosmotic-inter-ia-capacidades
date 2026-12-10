@@ -7,6 +7,12 @@
 <meta name="description" content="KosmoTIC City: una ciudad de ideas, conocimiento y personas.">
 <title>KosmoTIC City · Una ciudad de ideas, conocimiento y personas</title>
 <link rel="stylesheet" href="styles.css">
+<style>
+.map-label-e12{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.map-hint,.map-nojs{max-width:1536px;margin:.6rem auto 1rem;padding:0 10px;text-align:center}
+.map-hint{display:none}
+@media(min-width:601px){.scene:not([hidden]):has(.hotspot)+.map-hint{display:block}}
+</style>
 </head>
 <body>
 <a class="skip" href="#espacios">Saltar al listado de espacios</a>
@@ -26,10 +32,18 @@
 <p>Explora los espacios de KosmoTIC City. La ciudad está en evolución.</p>
 </section>
 <section class="scene" id="mapa-visual" aria-label="Mapa visual de KosmoTIC City">
-<img src="assets/ciudad-v1-2.jpeg" alt="Vista aérea ilustrada de KosmoTIC City al anochecer: doce edificios rotulados (Biblioteca, Negocios y Red, Círculo de Confianza, Comunidad, Inter-IA, Formación, Comercio, Innovación, Cultura, Sostenibilidad, Datos y Observatorio) alrededor de una plaza central, con el arco de entrada al frente y una barra inferior de iconos. Usa los accesos superpuestos o el listado inferior para explorar." width="1672" height="941" onerror="document.getElementById('mapa-visual').hidden=true;document.getElementById('mapa-pendiente').hidden=false">
+<img src="assets/ciudad-v1-2.jpeg" alt="Vista aérea ilustrada de KosmoTIC City al anochecer: doce edificios rotulados (Biblioteca, Negocios y Red, Círculo de Confianza, Comunidad, Inter-IA, Formación, Comercio, Innovación, Cultura, Sostenibilidad, Datos y Observatorio Civilizatorio) alrededor de una plaza central, con el arco de entrada al frente y una barra inferior de iconos. Usa los accesos superpuestos o el listado inferior para explorar." width="1672" height="941" onerror="document.getElementById('mapa-visual').hidden=true;document.getElementById('mapa-pendiente').hidden=false">
+<svg class="map-label-e12" viewBox="0 0 1672 941" aria-hidden="true" focusable="false">
+  <g transform="rotate(-5 155 360)">
+    <rect x="101" y="350" width="109" height="27" rx="3" fill="#062c37"/>
+    <text x="155" y="369" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="17" font-weight="700">Civilizatorio</text>
+  </g>
+</svg>
 <div class="hotspots" id="hotspots"></div>
 <div class="iconmenu" id="iconmenu" role="navigation" aria-label="Menú de la ciudad"></div>
 </section>
+<p class="map-hint">Pulsa un edificio del mapa para explorarlo o <a href="#espacios">ve al listado de espacios</a>.</p>
+<noscript><p class="map-nojs">El mapa interactivo necesita JavaScript. Puedes <a href="#espacios">explorar los doce espacios desde el listado</a>.</p></noscript>
 <div class="scene-pending" id="mapa-pendiente" hidden>
 <strong>No se pudo cargar el mapa.</strong><br>
 Puedes explorar todos los espacios desde el listado inferior.
