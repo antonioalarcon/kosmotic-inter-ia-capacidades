@@ -9,7 +9,7 @@ const legacyAnchors={'kosmotic':'kosmotic','biblioteca-city':'biblioteca-city','
 const legacyDest=legacyAnchors[location.hash.slice(1)];
 if(legacyDest){location.replace('./portal/#'+legacyDest)}
 const spaces=[
-{id:'biblioteca',status:'Consultar seis recursos abiertos',content:'biblioteca-city',x:50.7,y:20.0,w:17.0,h:26.0,name:'Biblioteca KosmoTIC',description:'La Génesis, L10, el inventario de IA y tres guías ciudadanas.'},
+{id:'biblioteca',status:'Disponible',action:'Consultar recursos abiertos',content:'biblioteca-city',x:50.7,y:20.0,w:17.0,h:26.0,name:'Biblioteca KosmoTIC',description:'La Génesis, L10, el inventario de IA y tres guías ciudadanas.'},
 {id:'negocios',status:'Conocer la propuesta de colaboración',content:'negocios-city',x:31.2,y:23.0,w:17.0,h:16.0,name:'Centro de Negocios y Red',description:'Propuesta de colaboración profesional. La red, las altas, las cuotas y los servicios no están habilitados.'},
 {id:'confianza',status:'Consultar guías de confianza y seguridad',content:'confianza-city',x:22.6,y:40.0,w:14.0,h:18.0,name:'Círculo de Confianza',description:'Guías de gastos, respaldo y prevención de fraudes. No es un aval ni un directorio.'},
 {id:'comunidad',status:'Conocer la comunidad',content:'comunidad-city',x:50.5,y:47.0,w:20.0,h:19.0,name:'Comunidad KosmoTIC',description:'Conoce cómo se prevé participar. Todavía no hay formularios ni cuentas de acceso.'},
@@ -31,7 +31,7 @@ if(trigger)lastTrigger=trigger;
 title.textContent=s.name;description.textContent=s.description;
 const st=document.getElementById('detail-status');if(st){st.innerHTML='<span aria-hidden="true">●</span> '+(s.status||'En preparación · Información pendiente de validar')}
 const cl=document.getElementById('content-link');
-if(s.content){cl.href='./portal/#'+s.content;cl.hidden=false;cl.textContent=s.status||'Abrir en el portal'}else{cl.hidden=true}
+if(s.content){cl.href='./portal/#'+s.content;cl.hidden=false;cl.textContent=s.action||s.status||'Abrir en el portal'}else{cl.hidden=true}
 detail.hidden=false;
 try{history.replaceState(null,'','#'+s.id)}catch(e){}
 detail.scrollIntoView({block:'start',behavior:'instant'});
